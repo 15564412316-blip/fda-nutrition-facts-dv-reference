@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDA Nutrition Facts Daily Values (21 CFR 101.9) Reference &amp; %DV Calculator</title>
+  <meta name="description" content="Complete FDA 2020 (21 CFR 101.9) Daily Values quick-reference table, 4 FDA label format dimensions comparison, and an instant client-side %DV calculator." />
+  <link rel="canonical" href="https://15564412316-blip.github.io/fda-nutrition-facts-dv-reference/" />
+  <meta property="og:title" content="FDA Nutrition Facts Daily Values (21 CFR 101.9) Reference & %DV Calculator" />
+  <meta property="og:description" content="Official FDA 2020 Daily Values (DRV & RDI), 4 packaging label format specifications, and live %DV calculation with 5/20 rule badges." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://15564412316-blip.github.io/fda-nutrition-facts-dv-reference/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FDA Nutrition Facts Daily Values Reference & %DV Calculator",
+    "url": "https://15564412316-blip.github.io/fda-nutrition-facts-dv-reference/",
+    "applicationCategory": "ReferenceApplication",
+    "operatingSystem": "Any",
+    "description": "Quick reference for FDA 2020 (21 CFR 101.9) Daily Values, 4 official label formats, and an interactive %DV calculator."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --accent-dark: #115e59;
+      --low-bg: #dcfce7;
+      --low-text: #166534;
+      --high-bg: #fef3c7;
+      --high-text: #92400e;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; color: var(--accent-dark); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); max-width: 780px; font-size: 1rem; }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .nav-pills a {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+    }
+    .nav-pills a:hover { background: var(--accent-soft); border-color: var(--accent); text-decoration: none; }
+    main { padding: 28px 0 56px; display: flex; flex-direction: column; gap: 32px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    h2 { margin: 0 0 6px; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .section-desc { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .preset-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    button.primary:hover { background: var(--accent-dark); }
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+    }
+    .field label span { color: var(--muted); font-weight: 400; }
+    .field input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    .field-out {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .pill-low { background: var(--low-bg); color: var(--low-text); }
+    .pill-high { background: var(--high-bg); color: var(--high-text); }
+    .pill-mid { background: var(--surface-alt); color: var(--muted); }
+
+    /* Mini FDA Nutrition Facts Panel */
+    .nf-panel {
+      background: #ffffff;
+      color: #000000;
+      border: 2px solid #000000;
+      padding: 10px 12px;
+      font-family: Helvetica, Arial, sans-serif;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .nf-title { font-size: 1.75rem; font-weight: 900; line-height: 1; margin: 0 0 4px; border-bottom: 1px solid #000; padding-bottom: 4px; }
+    .nf-serving { font-size: 0.85rem; display: flex; justify-content: space-between; font-weight: 700; padding: 3px 0 6px; border-bottom: 10px solid #000; }
+    .nf-cal-row { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; border-bottom: 5px solid #000; }
+    .nf-cal-label { font-size: 1rem; font-weight: 900; }
+    .nf-cal-val { font-size: 1.9rem; font-weight: 900; line-height: 1; }
+    .nf-dv-header { text-align: right; font-size: 0.75rem; font-weight: 700; padding: 3px 0; border-bottom: 1px solid #000; }
+    .nf-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 3px 0; border-bottom: 1px solid #000; }
+    .nf-row.indent { padding-left: 14px; }
+    .nf-row.indent2 { padding-left: 28px; }
+    .nf-row.thick { border-bottom: 8px solid #000; }
+    .nf-footnote { font-size: 0.68rem; line-height: 1.3; padding-top: 6px; }
+    .preview-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .copy-note { font-size: 0.82rem; color: var(--accent-dark); text-align: center; min-height: 1.2em; margin-top: 6px; }
+
+    /* Tables */
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .table-controls input[type="search"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    tr:hover td { background: #f8fafc; }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .tag-mandatory { background: #e0f2fe; color: #0369a1; }
+    .tag-voluntary { background: var(--surface-alt); color: var(--muted); }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .format-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--bg);
+    }
+    .format-box h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .format-meta { font-size: 0.82rem; color: var(--accent-dark); font-weight: 600; margin-bottom: 8px; }
+    .format-box ul { margin: 0; padding-left: 18px; font-size: 0.87rem; color: var(--muted); }
+    .format-box li { margin-bottom: 4px; }
+
+    .cta-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .cta-links a {
+      background: #ffffff;
+      border: 1px solid #5eead4;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 36px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">21 CFR 101.9 · FDA 2020 Final Rule</span>
+      <h1>FDA Nutrition Facts Daily Values Reference &amp; %DV Calculator</h1>
+      <p class="subtitle">
+        Complete reference for U.S. FDA Daily Values (adults &amp; children ≥ 4 years, 2,000-calorie diet), official label format dimensions, and an instant client-side <strong>% Daily Value (%DV)</strong> calculator.
+      </p>
+      <nav class="nav-pills" aria-label="Page sections">
+        <a href="#calculator">Interactive %DV Calculator</a>
+        <a href="#dv-table">Complete 2020 Daily Values Table</a>
+        <a href="#formats">4 FDA Label Formats &amp; Dimensions</a>
+        <a href="#export-tools">Print-Ready Label Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Interactive Calculator -->
+    <section id="calculator" class="card">
+      <h2>Instant %DV Calculator (No Page Reload)</h2>
+      <p class="section-desc">
+        Enter per-serving nutrient values to compute FDA-rounded <strong>% Daily Value</strong> automatically. Uses the official FDA <strong>5/20 Rule</strong> (≤ 5% DV is low; ≥ 20% DV is high).
+      </p>
+
+      <div class="preset-bar">
+        <span class="preset-label">Load sample food:</span>
+        <button type="button" data-preset="granola">Oat Granola Bar</button>
+        <button type="button" data-preset="yogurt">Plain Greek Yogurt</button>
+        <button type="button" data-preset="soup">Canned Tomato Soup</button>
+        <button type="button" data-preset="clear">Reset to Zero</button>
+      </div>
+
+      <div class="calc-grid">
+        <div>
+          <div class="inputs-grid" id="calc-inputs"></div>
+        </div>
+
+        <div>
+          <div class="nf-panel" aria-live="polite">
+            <div class="nf-title">Nutrition Facts</div>
+            <div class="nf-serving">
+              <span>Serving size</span>
+              <span id="nf-serving-text">1 serving</span>
+            </div>
+            <div class="nf-cal-row">
+              <span class="nf-cal-label">Calories</span>
+              <span class="nf-cal-val" id="nf-calories">0</span>
+            </div>
+            <div class="nf-dv-header">% Daily Value*</div>
+            <div class="nf-row"><span><strong>Total Fat</strong> <span id="nf-fat">0g</span></span><strong id="nf-fat-dv">0%</strong></div>
+            <div class="nf-row indent"><span>Saturated Fat <span id="nf-satfat">0g</span></span><strong id="nf-satfat-dv">0%</strong></div>
+            <div class="nf-row indent"><span><em>Trans</em> Fat <span id="nf-transfat">0g</span></span><span></span></div>
+            <div class="nf-row"><span><strong>Cholesterol</strong> <span id="nf-chol">0mg</span></span><strong id="nf-chol-dv">0%</strong></div>
+            <div class="nf-row"><span><strong>Sodium</strong> <span id="nf-sodium">0mg</span></span><strong id="nf-sodium-dv">0%</strong></div>
+            <div class="nf-row"><span><strong>Total Carbohydrate</strong> <span id="nf-carb">0g</span></span><strong id="nf-carb-dv">0%</strong></div>
+            <div class="nf-row indent"><span>Dietary Fiber <span id="nf-fiber">0g</span></span><strong id="nf-fiber-dv">0%</strong></div>
+            <div class="nf-row indent"><span>Total Sugars <span id="nf-sugars">0g</span></span><span></span></div>
+            <div class="nf-row indent2"><span>Includes <span id="nf-added">0g</span> Added Sugars</span><strong id="nf-added-dv">0%</strong></div>
+            <div class="nf-row thick"><span><strong>Protein</strong> <span id="nf-protein">0g</span></span><span id="nf-protein-dv"></span></div>
+            <div class="nf-row"><span>Vitamin D <span id="nf-vitd">0mcg</span></span><span id="nf-vitd-dv">0%</span></div>
+            <div class="nf-row"><span>Calcium <span id="nf-calcium">0mg</span></span><span id="nf-calcium-dv">0%</span></div>
+            <div class="nf-row"><span>Iron <span id="nf-iron">0mg</span></span><span id="nf-iron-dv">0%</span></div>
+            <div class="nf-row"><span>Potassium <span id="nf-potassium">0mg</span></span><span id="nf-potassium-dv">0%</span></div>
+            <div class="nf-footnote">
+              * The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.
+            </div>
+          </div>
+
+          <div class="preview-actions">
+            <button type="button" class="primary" id="btn-copy-summary">Copy %DV Summary</button>
+            <button type="button" id="btn-copy-json">Copy JSON</button>
+          </div>
+          <div class="copy-note" id="copy-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete FDA 2020 Daily Values Table -->
+    <section id="dv-table" class="card">
+      <h2>Complete FDA 2020 Daily Values (21 CFR 101.9)</h2>
+      <p class="section-desc">
+        Reference Daily Values for adults and children 4 years of age and older. Filter by nutrient name or mandatory status.
+      </p>
+
+      <div class="table-controls">
+        <input type="search" id="dv-search" placeholder="Filter nutrients (e.g., Sodium, Vitamin D, Folate, Choline)..." aria-label="Filter nutrients" />
+        <button type="button" class="filter-btn primary" data-filter="all">All (37)</button>
+        <button type="button" class="filter-btn" data-filter="mandatory">Mandatory (14)</button>
+        <button type="button" class="filter-btn" data-filter="voluntary">Voluntary (23)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nutrient</th>
+              <th>2020 Daily Value</th>
+              <th>Basis</th>
+              <th>Label Status</th>
+              <th>Key 2020 Update / Notes</th>
+            </tr>
+          </thead>
+          <tbody id="dv-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 FDA Label Formats Comparison -->
+    <section id="formats" class="card">
+      <h2>4 Official FDA Nutrition Label Formats &amp; Size Rules</h2>
+      <p class="section-desc">
+        Under 21 CFR 101.9(d) and (j)(13), package total surface area available to bear labeling determines which FDA panel format is permitted.
+      </p>
+
+      <div class="format-grid">
+        <article class="format-box">
+          <h3>1. Standard Vertical Format</h3>
+          <div class="format-meta">Packages &gt; 40 sq in surface area</div>
+          <ul>
+            <li>Default FDA layout with stacked macronutrients &amp; micronutrients.</li>
+            <li><strong>Calories</strong>: 16–22 pt bold; <strong>Serving size</strong>: 10 pt bold.</li>
+            <li>Nutrients &amp; %DV: minimum 8 pt Helvetica/Arial; footnote ≥ 6 pt.</li>
+            <li>Hairline rules: 7 pt bar below Serving Size, 3 pt below Calories, 7 pt below Protein.</li>
+          </ul>
+        </article>
+
+        <article class="format-box">
+          <h3>2. Tabular (Horizontal) Format</h3>
+          <div class="format-meta">Packages ≤ 40 sq in or height &lt; 3 in</div>
+          <ul>
+            <li>Spreads Calories and nutrients horizontally across 2–3 columns.</li>
+            <li>Ideal for snack bars, shallow trays, cans, and wide pouches.</li>
+            <li>Base type minimum 6–8 pt depending on exact package area.</li>
+            <li>May abbreviate column headers (e.g., <em>Amount/serving</em>, <em>%DV*</em>) when space-constrained.</li>
+          </ul>
+        </article>
+
+        <article class="format-box">
+          <h3>3. Linear (String) Format</h3>
+          <div class="format-meta">Small packages ≤ 12 sq in</div>
+          <ul>
+            <li>Allowed only when package shape cannot accommodate a tabular layout.</li>
+            <li>Continuous text string inside a single hairline box (minimum 6 pt font).</li>
+            <li>Uses approved FDA abbreviations (<em>Sat. Fat</em>, <em>Cholest.</em>, <em>Total Carb.</em>).</li>
+            <li>Footnote may be omitted on packages ≤ 12 sq in if space requires.</li>
+          </ul>
+        </article>
+
+        <article class="format-box">
+          <h3>4. Dual-Column Format</h3>
+          <div class="format-meta">200%–300% of RACC per container</div>
+          <ul>
+            <li>Required for foods reasonably consumed in one or multiple sittings (e.g., pint of ice cream, 20 oz beverage, snack bag).</li>
+            <li>Shows both <strong>Per Serving</strong> and <strong>Per Container</strong> calories and %DV side by side.</li>
+            <li>Follows standard vertical font hierarchy with widened horizontal footprint.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="margin-top: 18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Surface Area Trigger</th>
+              <th>Approx. Min Width × Height</th>
+              <th>Typical Packaging Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Standard Vertical</strong></td>
+              <td>&gt; 40 sq in</td>
+              <td>~2.25 in × 4.5 in</td>
+              <td>Cereal boxes, bottled sauces, supplements, family-size bags</td>
+            </tr>
+            <tr>
+              <td><strong>Tabular (Horizontal)</strong></td>
+              <td>≤ 40 sq in (or height &lt; 3 in)</td>
+              <td>~4.5 in × 1.75 in</td>
+              <td>Protein bars, tins, flat pastry boxes, beverage cans</td>
+            </tr>
+            <tr>
+              <td><strong>Linear (String)</strong></td>
+              <td>≤ 12 sq in</td>
+              <td>Flexible inline box</td>
+              <td>Single-serve candies, spice vials, mini condiment packets</td>
+            </tr>
+            <tr>
+              <td><strong>Dual-Column</strong></td>
+              <td>200%–300% of RACC</td>
+              <td>~3.5 in × 4.75 in</td>
+              <td>Ice cream pints, share-size chips, bottled teas &amp; soups</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Companion Export Tools -->
+    <section id="export-tools" class="cta-box">
+      <h2>Need Print-Ready Packaging Files (PDF / SVG / PNG)?</h2>
+      <p class="section-desc" style="margin-bottom: 10px;">
+        Once your nutrient math and %DV checks out above, you can format and export packaging-ready FDA labels using our companion web tools:
+      </p>
+      <div class="cta-links">
+        <a href="https://nutritionlabeltool.com/">NutritionLabelTool — Online FDA Label Generator</a>
+        <a href="https://nutritionlabeltool.com/template/">Editable FDA Nutrition Label Templates</a>
+        <a href="https://nutritionlabeltool.com/panel/">Vertical, Tabular &amp; Dual-Column Panel Builder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin: 0;">
+        Open reference built from <strong>21 CFR 101.9</strong> (FDA 2020 Nutrition Facts Label regulations). Hosted on GitHub Pages ·
+        <a href="https://github.com/15564412316-blip/fda-nutrition-facts-dv-reference">View Source on GitHub</a> ·
+        Companion generator: <a href="https://nutritionlabeltool.com/">nutritionlabeltool.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const DV_TABLE = [
+      { name: "Total Fat", dv: "78 g", basis: "DRV", status: "mandatory", note: "Increased from 65 g (1993) to 78 g (35% of 2,000 kcal)." },
+      { name: "Saturated Fat", dv: "20 g", basis: "DRV", status: "mandatory", note: "Unchanged (≤ 10% of daily calories)." },
+      { name: "Trans Fat", dv: "No %DV", basis: "—", status: "mandatory", note: "Grams declaration required; no Reference Daily Value established." },
+      { name: "Cholesterol", dv: "300 mg", basis: "DRV", status: "mandatory", note: "Unchanged from 1993 rule." },
+      { name: "Sodium", dv: "2,300 mg", basis: "DRV", status: "mandatory", note: "Reduced from 2,400 mg to 2,300 mg." },
+      { name: "Total Carbohydrate", dv: "275 g", basis: "DRV", status: "mandatory", note: "Reduced from 300 g to 275 g (55% of 2,000 kcal)." },
+      { name: "Dietary Fiber", dv: "28 g", basis: "DRV", status: "mandatory", note: "Increased from 25 g to 28 g." },
+      { name: "Total Sugars", dv: "No %DV", basis: "—", status: "mandatory", note: "Grams declaration required; no %DV established." },
+      { name: "Added Sugars", dv: "50 g", basis: "DRV", status: "mandatory", note: "New mandatory line in 2020 rule (≤ 10% of daily calories)." },
+      { name: "Protein", dv: "50 g", basis: "DRV", status: "mandatory", note: "Grams mandatory; %DV required only when a protein claim is made or for infants/children < 4." },
+      { name: "Vitamin D", dv: "20 mcg", basis: "RDI", status: "mandatory", note: "Newly mandatory (replaced Vitamins A & C); equivalent to 800 IU." },
+      { name: "Calcium", dv: "1,300 mg", basis: "RDI", status: "mandatory", note: "Increased from 1,000 mg; absolute mg amount now required." },
+      { name: "Iron", dv: "18 mg", basis: "RDI", status: "mandatory", note: "Unchanged; absolute mg amount now required alongside %DV." },
+      { name: "Potassium", dv: "4,700 mg", basis: "RDI", status: "mandatory", note: "Newly mandatory in 2020 rule; increased from 3,500 mg." },
+      { name: "Vitamin A", dv: "900 mcg RAE", basis: "RDI", status: "voluntary", note: "Moved from mandatory to voluntary; unit changed from IU to mcg RAE." },
+      { name: "Vitamin C", dv: "90 mg", basis: "RDI", status: "voluntary", note: "Moved from mandatory to voluntary; increased from 60 mg." },
+      { name: "Vitamin E", dv: "15 mg", basis: "RDI", status: "voluntary", note: "Measured as mg alpha-tocopherol." },
+      { name: "Vitamin K", dv: "120 mcg", basis: "RDI", status: "voluntary", note: "Increased from 80 mcg." },
+      { name: "Thiamin (Vitamin B1)", dv: "1.2 mg", basis: "RDI", status: "voluntary", note: "Reduced from 1.5 mg." },
+      { name: "Riboflavin (Vitamin B2)", dv: "1.3 mg", basis: "RDI", status: "voluntary", note: "Reduced from 1.7 mg." },
+      { name: "Niacin (Vitamin B3)", dv: "16 mg NE", basis: "RDI", status: "voluntary", note: "Measured as mg Niacin Equivalents." },
+      { name: "Vitamin B6", dv: "1.7 mg", basis: "RDI", status: "voluntary", note: "Reduced from 2 mg." },
+      { name: "Folate", dv: "400 mcg DFE", basis: "RDI", status: "voluntary", note: "Declared in mcg Dietary Folate Equivalents (DFE)." },
+      { name: "Vitamin B12", dv: "2.4 mcg", basis: "RDI", status: "voluntary", note: "Reduced from 6 mcg." },
+      { name: "Biotin", dv: "30 mcg", basis: "RDI", status: "voluntary", note: "Reduced from 300 mcg." },
+      { name: "Pantothenic Acid", dv: "5 mg", basis: "RDI", status: "voluntary", note: "Reduced from 10 mg." },
+      { name: "Phosphorus", dv: "1,250 mg", basis: "RDI", status: "voluntary", note: "Increased from 1,000 mg." },
+      { name: "Iodine", dv: "150 mcg", basis: "RDI", status: "voluntary", note: "Unchanged." },
+      { name: "Magnesium", dv: "420 mg", basis: "RDI", status: "voluntary", note: "Increased from 400 mg." },
+      { name: "Zinc", dv: "11 mg", basis: "RDI", status: "voluntary", note: "Reduced from 15 mg." },
+      { name: "Selenium", dv: "55 mcg", basis: "RDI", status: "voluntary", note: "Reduced from 70 mcg." },
+      { name: "Copper", dv: "0.9 mg", basis: "RDI", status: "voluntary", note: "Reduced from 2 mg." },
+      { name: "Manganese", dv: "2.3 mg", basis: "RDI", status: "voluntary", note: "Increased from 2 mg." },
+      { name: "Chromium", dv: "35 mcg", basis: "RDI", status: "voluntary", note: "Reduced from 120 mcg." },
+      { name: "Molybdenum", dv: "45 mcg", basis: "RDI", status: "voluntary", note: "Reduced from 75 mcg." },
+      { name: "Chloride", dv: "2,300 mg", basis: "RDI", status: "voluntary", note: "Reduced from 3,400 mg." },
+      { name: "Choline", dv: "550 mg", basis: "RDI", status: "voluntary", note: "New RDI established in 2020 final rule." }
+    ];
+
+    const CALC_FIELDS = [
+      { id: "calories", label: "Calories", unit: "kcal", dv: null, step: "1" },
+      { id: "fat", label: "Total Fat", unit: "g", dv: 78, step: "0.5" },
+      { id: "satfat", label: "Saturated Fat", unit: "g", dv: 20, step: "0.5" },
+      { id: "transfat", label: "Trans Fat", unit: "g", dv: null, step: "0.5" },
+      { id: "chol", label: "Cholesterol", unit: "mg", dv: 300, step: "1" },
+      { id: "sodium", label: "Sodium", unit: "mg", dv: 2300, step: "5" },
+      { id: "carb", label: "Total Carb", unit: "g", dv: 275, step: "1" },
+      { id: "fiber", label: "Dietary Fiber", unit: "g", dv: 28, step: "0.5" },
+      { id: "sugars", label: "Total Sugars", unit: "g", dv: null, step: "1" },
+      { id: "added", label: "Added Sugars", unit: "g", dv: 50, step: "1" },
+      { id: "protein", label: "Protein", unit: "g", dv: 50, step: "1" },
+      { id: "vitd", label: "Vitamin D", unit: "mcg", dv: 20, step: "0.1" },
+      { id: "calcium", label: "Calcium", unit: "mg", dv: 1300, step: "1" },
+      { id: "iron", label: "Iron", unit: "mg", dv: 18, step: "0.1" },
+      { id: "potassium", label: "Potassium", unit: "mg", dv: 4700, step: "5" }
+    ];
+
+    const PRESETS = {
+      granola: { serving: "1 bar (45g)", calories: 190, fat: 7, satfat: 1.5, transfat: 0, chol: 0, sodium: 135, carb: 29, fiber: 3, sugars: 11, added: 9, protein: 4, vitd: 0, calcium: 30, iron: 1.4, potassium: 140 },
+      yogurt: { serving: "3/4 cup (170g)", calories: 100, fat: 0, satfat: 0, transfat: 0, chol: 10, sodium: 60, carb: 6, fiber: 0, sugars: 6, added: 0, protein: 18, vitd: 0, calcium: 190, iron: 0, potassium: 240 },
+      soup: { serving: "1/2 cup condensed (120mL)", calories: 90, fat: 0, satfat: 0, transfat: 0, chol: 0, sodium: 480, carb: 20, fiber: 1, sugars: 12, added: 8, protein: 2, vitd: 0, calcium: 15, iron: 0.4, potassium: 290 },
+      clear: { serving: "1 serving", calories: 0, fat: 0, satfat: 0, transfat: 0, chol: 0, sodium: 0, carb: 0, fiber: 0, sugars: 0, added: 0, protein: 0, vitd: 0, calcium: 0, iron: 0, potassium: 0 }
+    };
+
+    let currentServing = PRESETS.granola.serving;
+
+    function roundCaloriesFDA(cal) {
+      if (cal < 5) return 0;
+      if (cal <= 50) return Math.round(cal / 5) * 5;
+      return Math.round(cal / 10) * 10;
+    }
+
+    function pctDV(val, dv) {
+      if (!dv || isNaN(val) || val <= 0) return 0;
+      return Math.round((val / dv) * 100);
+    }
+
+    function ruleBadge(pct) {
+      if (pct <= 5) return '<span class="pill pill-low">Low (≤5%)</span>';
+      if (pct >= 20) return '<span class="pill pill-high">High (≥20%)</span>';
+      return '<span class="pill pill-mid">Moderate</span>';
+    }
+
+    function buildCalculator() {
+      const container = document.getElementById("calc-inputs");
+      container.innerHTML = CALC_FIELDS.map(f => `
+        <div class="field">
+          <label for="in-${f.id}">${f.label} <span>${f.dv ? "DV: " + f.dv + f.unit : f.unit}</span></label>
+          <input type="number" id="in-${f.id}" min="0" step="${f.step}" value="0" />
+          <div class="field-out" id="out-${f.id}">
+            <span>${f.dv ? "0% DV" : "No %DV"}</span>
+            <span></span>
+          </div>
+        </div>
+      `).join("");
+
+      CALC_FIELDS.forEach(f => {
+        document.getElementById("in-" + f.id).addEventListener("input", updateCalc);
+      });
+    }
+
+    function getValues() {
+      const vals = {};
+      CALC_FIELDS.forEach(f => {
+        const v = parseFloat(document.getElementById("in-" + f.id).value);
+        vals[f.id] = isNaN(v) || v < 0 ? 0 : v;
+      });
+      return vals;
+    }
+
+    function updateCalc() {
+      const v = getValues();
+      document.getElementById("nf-serving-text").textContent = currentServing;
+      document.getElementById("nf-calories").textContent = roundCaloriesFDA(v.calories);
+
+      CALC_FIELDS.forEach(f => {
+        const outEl = document.getElementById("out-" + f.id);
+        if (f.dv) {
+          const p = pctDV(v[f.id], f.dv);
+          outEl.innerHTML = `<strong>${p}% DV</strong> ${ruleBadge(p)}`;
+          const nfVal = document.getElementById("nf-" + f.id);
+          const nfDv = document.getElementById("nf-" + f.id + "-dv");
+          if (nfVal) nfVal.textContent = v[f.id] + f.unit;
+          if (nfDv) nfDv.textContent = f.id === "protein" ? (v.protein > 0 ? p + "%" : "") : p + "%";
+        } else {
+          const nfVal = document.getElementById("nf-" + f.id);
+          if (nfVal && f.id !== "calories") nfVal.textContent = v[f.id] + f.unit;
+          if (f.id === "calories") {
+            outEl.innerHTML = `<span>FDA rounded: <strong>${roundCaloriesFDA(v.calories)}</strong></span><span></span>`;
+          }
+        }
+      });
+    }
+
+    function applyPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      currentServing = p.serving;
+      CALC_FIELDS.forEach(f => {
+        document.getElementById("in-" + f.id).value = p[f.id];
+      });
+      updateCalc();
+    }
+
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+    });
+
+    function showCopyNote(msg) {
+      const el = document.getElementById("copy-note");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2600);
+    }
+
+    document.getElementById("btn-copy-summary").addEventListener("click", () => {
+      const v = getValues();
+      const lines = [
+        `FDA 2020 %DV Summary (${currentServing})`,
+        `Calories: ${roundCaloriesFDA(v.calories)} kcal`
+      ];
+      CALC_FIELDS.filter(f => f.dv).forEach(f => {
+        lines.push(`${f.label}: ${v[f.id]}${f.unit} (${pctDV(v[f.id], f.dv)}% DV)`);
+      });
+      navigator.clipboard.writeText(lines.join("\n")).then(() => showCopyNote("Copied %DV summary to clipboard."));
+    });
+
+    document.getElementById("btn-copy-json").addEventListener("click", () => {
+      const v = getValues();
+      const payload = { servingSize: currentServing, caloriesRoundedFDA: roundCaloriesFDA(v.calories), nutrients: {} };
+      CALC_FIELDS.filter(f => f.id !== "calories").forEach(f => {
+        payload.nutrients[f.id] = {
+          label: f.label,
+          amount: v[f.id],
+          unit: f.unit,
+          percentDV: f.dv ? pctDV(v[f.id], f.dv) : null
+        };
+      });
+      navigator.clipboard.writeText(JSON.stringify(payload, null, 2)).then(() => showCopyNote("Copied JSON payload to clipboard."));
+    });
+
+    // Render DV table with search + filter
+    let activeFilter = "all";
+    function renderTable() {
+      const q = document.getElementById("dv-search").value.trim().toLowerCase();
+      const rows = DV_TABLE.filter(item => {
+        const matchFilter = activeFilter === "all" || item.status === activeFilter;
+        const matchQuery = !q || item.name.toLowerCase().includes(q) || item.note.toLowerCase().includes(q) || item.dv.toLowerCase().includes(q);
+        return matchFilter && matchQuery;
+      });
+      document.getElementById("dv-tbody").innerHTML = rows.map(item => `
+        <tr>
+          <td><strong>${item.name}</strong></td>
+          <td>${item.dv}</td>
+          <td>${item.basis}</td>
+          <td><span class="tag ${item.status === "mandatory" ? "tag-mandatory" : "tag-voluntary"}">${item.status === "mandatory" ? "Mandatory" : "Voluntary"}</span></td>
+          <td>${item.note}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="text-align:center;color:#64748b;">No matching nutrients found.</td></tr>`;
+    }
+
+    document.getElementById("dv-search").addEventListener("input", renderTable);
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("primary"));
+        btn.classList.add("primary");
+        renderTable();
+      });
+    });
+
+    buildCalculator();
+    applyPreset("granola");
+    renderTable();
+  </script>
+</body>
+</html>

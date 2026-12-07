@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://15564412316-blip.github.io/fda-nutrition-facts-dv-reference/sitemap.xml
